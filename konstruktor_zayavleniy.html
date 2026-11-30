@@ -6,134 +6,129 @@
 <title>Конструктор заявлений — Тахтамукайский районный суд Республики Адыгея</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px 12px; font-family: Arial, Tahoma, sans-serif; background: #f3ede7; color: #3e3e3e; line-height: 1.5; }
-  .wrap { max-width: 760px; margin: 0 auto; background: #e3d9d0; border: 1px solid rgba(207,169,155,.7); border-radius: 12px; padding: 24px; }
-  h1 { font-size: 1.25rem; margin: 0 0 4px; color: #2a2a2a; text-align: center; }
-  .sub { text-align: center; margin: 0 0 20px; font-size: .95rem; color: #555; }
-  label { display: block; font-weight: 600; margin: 14px 0 4px; font-size: .95rem; }
-  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cfa99b; border-radius: 6px; font-size: 1rem; font-family: inherit; background: #fff; }
-  textarea { min-height: 260px; resize: vertical; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  button { cursor: pointer; border: none; border-radius: 6px; padding: 12px 18px; font-weight: 600; font-size: .95rem; font-family: inherit; }
-  .b1 { background: #6b4c37; color: #fff; }
-  .b2 { background: #fff; color: #6b4c37; border: 1px solid #6b4c37; }
-  .note { margin-top: 14px; font-size: .85rem; color: #6b5d52; }
+  body { margin: 0; padding: 24px 12px; background-color: #f3ede6; font-family: Arial, Tahoma, sans-serif; color: #3e3e3e; line-height: 1.5; }
+  .card { max-width: 720px; margin: 0 auto; background-color: #e3d9d0; border: 1px solid rgba(207,169,155,0.7); border-radius: 12px; padding: 24px; }
+  h1 { font-size: 1.3rem; color: #2a2a2a; text-align: center; margin: 0 0 4px 0; }
+  .sub { text-align: center; color: #555; margin: 0 0 20px 0; font-size: 0.95rem; }
+  label { display: block; font-weight: 600; margin: 14px 0 4px 0; color: #2a2a2a; }
+  input[type=text], select, textarea { width: 100%; padding: 10px; border: 1px solid #cfa99b; border-radius: 6px; font-size: 1rem; font-family: inherit; background-color: #fff; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 140px; }
+  .actions { text-align: center; margin-top: 22px; }
+  button, a.btn { display: inline-block; background-color: #6b4c37; color: #fff; border: none; padding: 12px 22px; font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer; text-decoration: none; margin: 4px; }
+  button:hover, a.btn:hover { background-color: #573d2b; }
+  .note { margin: 16px 0 0 0; font-size: 0.9rem; color: #555; text-align: center; }
+  .result { margin-top: 22px; background-color: rgba(255,255,255,0.75); border: 1px solid rgba(207,169,155,0.7); border-radius: 8px; padding: 18px; }
+  .result pre { white-space: pre-wrap; font-family: "Times New Roman", serif; font-size: 1rem; margin: 0; }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="card">
   <h1>📝 Конструктор заявлений</h1>
-  <p class="sub">Тахтамукайский районный суд Республики Адыгея<br>Заполните поля — получите готовый текст заявления. Данные нигде не сохраняются и не отправляются: всё формируется только на вашем устройстве.</p>
+  <p class="sub">Тахтамукайский районный суд Республики Адыгея</p>
 
   <label for="type">Вид заявления</label>
   <select id="type" onchange="toggleFields()">
     <option value="oznak">Об ознакомлении с материалами дела</option>
-    <option value="ispoln">О выдаче исполнительного листа</option>
+    <option value="ispoln">О выдаче электронного исполнительного листа</option>
   </select>
 
-  <label for="fio">ФИО заявителя *</label>
-  <input id="fio" type="text" placeholder="Иванов Иван Иванович">
+  <label for="fio">Фамилия, имя, отчество заявителя</label>
+  <input type="text" id="fio" placeholder="Например: Иванов Иван Иванович">
 
-  <label for="case">Номер дела *</label>
-  <input id="case" type="text" placeholder="2-1234/2026">
-
-  <div id="f-date">
-    <label for="date">Желаемая дата ознакомления</label>
-    <input id="date" type="date">
-  </div>
-  <div id="f-time">
-    <label for="time">Желаемое время</label>
-    <input id="time" type="time">
-  </div>
-  <label for="phone">Телефон</label>
-  <input id="phone" type="tel" placeholder="+7 (___) ___-__-__">
-
-  <div class="btns">
-    <button class="b1" onclick="build()">✏️ Сформировать заявление</button>
-    <button class="b2" onclick="copyText()">📋 Копировать текст</button>
-    <button class="b2" onclick="downloadDoc()">📥 Скачать документ</button>
+  <div id="addrBlock">
+    <label for="addr">Адрес для почтового отправления</label>
+    <input type="text" id="addr" placeholder="Индекс, край/республика, город/село, улица, дом, квартира">
   </div>
 
-  <label for="out" style="margin-top:20px">Готовый текст заявления (можно отредактировать прямо здесь):</label>
-  <textarea id="out"></textarea>
-  <p class="note">⚠️ Проверьте данные перед отправкой. Готовый текст можно скопировать в интернет-приёмную суда, распечатать или скачать документом Word. Конструктор работает без передачи данных на сервер.</p>
+  <label for="phone">Телефон для связи</label>
+  <input type="text" id="phone" placeholder="+7 ...">
+
+  <label for="delo">Номер дела</label>
+  <input type="text" id="delo" placeholder="Например: 2-1234/2026">
+
+  <div id="dateBlock">
+    <div class="row">
+      <div>
+        <label for="date">Желаемая дата ознакомления</label>
+        <input type="text" id="date" placeholder="дд.мм.гггг">
+      </div>
+      <div>
+        <label for="time">Время визита</label>
+        <input type="text" id="time" placeholder="Например: 10:00">
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="build()">Сформировать</button>
+    <button onclick="copyText()">Копировать текст</button>
+    <button onclick="downloadDoc()">Скачать документ (Word)</button>
+  </div>
+  <p class="note">Данные нигде не сохраняются и не передаются — всё формируется только на вашем устройстве.</p>
+
+  <div class="result hidden" id="resultBox">
+    <pre id="resultText"></pre>
+  </div>
 </div>
 
 <script>
-var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-
-function toggleFields(){
-  var show = document.getElementById('type').value === 'oznak';
-  document.getElementById('f-date').style.display = show ? '' : 'none';
-  document.getElementById('f-time').style.display = show ? '' : 'none';
+function toggleFields() {
+  var t = document.getElementById('type').value;
+  document.getElementById('dateBlock').className = (t === 'oznak') ? '' : 'hidden';
+  document.getElementById('addrBlock').className = (t === 'oznak') ? '' : 'hidden';
 }
-
-function fmtDate(v){
-  if(!v) return '«____» ____________ 20___ г.';
-  var p = v.split('-');
-  return '«' + parseInt(p[2],10) + '» ' + MONTHS[parseInt(p[1],10)-1] + ' ' + p[0] + ' г.';
-}
-function fmtTime(v){ return v ? v : '____'; }
-
-function esc(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function build(){
+function build() {
   var t = document.getElementById('type').value;
   var fio = document.getElementById('fio').value.trim();
-  var cse = document.getElementById('case').value.trim();
+  var addr = document.getElementById('addr').value.trim();
   var phone = document.getElementById('phone').value.trim();
-  if(!fio || !cse){ alert('Заполните обязательные поля: ФИО заявителя и номер дела.'); return; }
-  var L = [];
-  L.push('В Тахтамукайский районный суд');
-  L.push('Республики Адыгея');
-  L.push('');
-  L.push('Заявитель: ' + fio);
-  if(phone) L.push('Телефон: ' + phone);
-  L.push('');
-  L.push('ЗАЯВЛЕНИЕ');
-  if(t === 'oznak'){
-    L.push('об ознакомлении с материалами дела');
-    L.push('');
-    L.push('На рассмотрении суда находится дело № ' + cse + ', участником которого я являюсь.');
-    L.push('На основании ст. 35 ГПК РФ прошу ознакомить меня с материалами указанного дела. Желаемая дата ознакомления: ' + fmtDate(document.getElementById('date').value) + ', время: ' + fmtTime(document.getElementById('time').value) + '.');
-    L.push('Для согласования даты и времени визита прошу связаться со мной по указанному телефону.');
+  var delo = document.getElementById('delo').value.trim();
+  var date = document.getElementById('date').value.trim();
+  var time = document.getElementById('time').value.trim();
+  if (!fio || !phone || !delo) { alert('Заполните ФИО, телефон и номер дела.'); return; }
+  var head = 'В ' + COURT + '\n\nЗаявитель: ' + fio + '\n';
+  if (t === 'oznak') head += 'Адрес: ' + addr + '\n';
+  head += 'Телефон: ' + phone + '\n\nЗАЯВЛЕНИЕ\n';
+  var body;
+  if (t === 'oznak') {
+    head += 'об ознакомлении с материалами дела\n\n';
+    body = 'Номер дела: ' + delo + '\n\n' +
+           'На основании ст. 35 ГПК РФ прошу ознакомить меня с материалами указанного дела.\n\n' +
+           'Желаемая дата ознакомления: ' + date + ', время: ' + time + '.\n\n' +
+           'Для согласования даты и времени визита прошу связаться со мной по указанному телефону.';
   } else {
-    L.push('о выдаче исполнительного листа');
-    L.push('');
-    L.push('В производстве суда находится дело № ' + cse + '. По данному делу состоялось решение, по результатам которого прошу изготовить и направить в электронном виде исполнительный лист для исполнения в соответствующее подразделение службы судебных приставов.');
+    head += 'о выдаче электронного исполнительного листа\n\n';
+    body = 'Номер дела: ' + delo + '\n\n' +
+           'По данному делу состоялось решение, по результатам которого прошу изготовить и направить ' +
+           'в электронном виде исполнительный лист для исполнения в соответствующее подразделение ' +
+           'службы судебных приставов.';
   }
-  L.push('');
-  L.push('«____» ____________ 20___ г.      _____________ / ' + fio + ' /');
-  document.getElementById('out').value = L.join('\n');
+  var text = head + body + '\n\n«____» ____________ 20___ г.\n\n_________________ / ' + fio + ' /';
+  document.getElementById('resultText').textContent = text;
+  document.getElementById('resultBox').className = 'result';
+  window._lastText = text;
 }
-
-function copyText(){
-  var out = document.getElementById('out');
-  if(!out.value){ alert('Сначала сформируйте заявление.'); return; }
-  out.select();
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(out.value).then(function(){ alert('Текст скопирован в буфер обмена.'); },
-      function(){ document.execCommand('copy'); alert('Текст скопирован в буфер обмена.'); });
-  } else {
-    document.execCommand('copy');
-    alert('Текст скопирован в буфер обмена.');
-  }
+function copyText() {
+  if (!window._lastText) { alert('Сначала нажмите «Сформировать».'); return; }
+  navigator.clipboard.writeText(window._lastText).then(function(){
+    alert('Текст заявления скопирован — вставьте его в интернет-приёмную суда.');
+  });
 }
-
-function downloadDoc(){
-  var text = document.getElementById('out').value;
-  if(!text){ alert('Сначала сформируйте заявление.'); return; }
-  var html = '<html><head><meta charset="utf-8"></head><body style="font-family:Times New Roman;font-size:14pt;line-height:1.5;white-space:pre-wrap">' + esc(text).replace(/\n/g,'<br>') + '</body></html>';
-  var blob = new Blob(['\ufeff' + html], {type:'application/msword'});
+function downloadDoc() {
+  if (!window._lastText) { alert('Сначала нажмите «Сформировать».'); return; }
+  var t = document.getElementById('type').value;
+  var name = (t === 'oznak') ? 'zayavlenie_oznakomlenie' : 'zayavlenie_ispolnitelny_list';
+  var htmlDoc = '<html><head><meta charset="utf-8"></head><body style="font-family:Times New Roman; font-size:14pt; white-space:pre-wrap;">' +
+                window._lastText.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</body></html>';
+  var blob = new Blob(['\ufeff', htmlDoc], {type: 'application/msword'});
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'zayavlenie.doc';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.download = name + '.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
+toggleFields();
 </script>
 </body>
 </html>
