@@ -1,139 +1,182 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Конструктор заявлений — Тахтамукайский районный суд Республики Адыгея</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px 12px; font-family: Arial, Tahoma, sans-serif;
-         background-color: #f5f1ec; color: #333; line-height: 1.5; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  h1 { font-size: 1.3rem; color: #2a2a2a; margin: 0 0 6px 0; text-align: center; }
-  .subtitle { text-align: center; color: #555; font-size: 0.95rem; margin: 0 0 20px 0; }
-  .card { background-color: #fff; border: 1px solid rgba(207,169,155,.7);
-          border-radius: 12px; padding: 20px; margin-bottom: 16px;
-          background-color: rgba(255,255,255,.85); }
-  label { display: block; font-weight: 600; margin: 12px 0 4px 0; font-size: 0.95rem; }
-  input[type=text] { width: 100%; padding: 9px 10px; border: 1px solid #c9a99b;
-          border-radius: 6px; font-size: 1rem; font-family: inherit; }
-  select { width: 100%; padding: 9px 10px; border: 1px solid #c9a99b;
-          border-radius: 6px; font-size: 1rem; font-family: inherit; background: #fff; }
-  .btn { display: inline-block; background-color: #6b4c37; color: #fff; border: none;
-         padding: 11px 20px; font-size: 1rem; font-weight: 600; border-radius: 6px;
-         cursor: pointer; margin: 6px 8px 0 0; font-family: inherit; }
-  .btn:hover { background-color: #573c2a; }
-  #result { margin-top: 18px; }
-  pre { white-space: pre-wrap; background: #faf7f3; border: 1px solid #e0d5cb;
-        border-radius: 8px; padding: 14px; font-size: 0.95rem; font-family: "Times New Roman", serif; }
-  .hint { font-size: 0.88rem; color: #555; margin-top: 10px; }
-  .fields-hidden { display: none; }
+  body { font-family: Arial, Tahoma, sans-serif; background: #f3ede7; margin: 0; padding: 20px; color: #3e3e3e; }
+  .container { max-width: 720px; margin: 0 auto; background: #e3d9d0; border: 1px solid rgba(207,169,155,0.7); border-radius: 12px; padding: 24px; }
+  h1 { font-size: 1.3rem; color: #2a2a2a; text-align: center; margin: 0 0 6px 0; }
+  .subtitle { text-align: center; color: #555; margin: 0 0 18px 0; font-size: 0.95rem; }
+  label { display: block; font-weight: bold; margin: 14px 0 4px 0; color: #2a2a2a; }
+  input[type="text"], input[type="date"], input[type="time"], select, textarea {
+    width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #cfa99b;
+    border-radius: 6px; font-size: 1rem; background: #fff; color: #3e3e3e;
+  }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .buttons { margin-top: 20px; text-align: center; }
+  button {
+    background: #6b4c37; color: #fff; border: none; border-radius: 6px;
+    padding: 11px 20px; font-size: 1rem; font-weight: 600; cursor: pointer; margin: 4px;
+  }
+  button:hover { background: #573c2a; }
+  .result { margin-top: 20px; background: rgba(255,255,255,0.75); border-radius: 8px; padding: 16px; white-space: pre-wrap; font-size: 0.95rem; display: none; }
+  .note { margin-top: 14px; font-size: 0.85rem; color: #555; text-align: center; }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
   <h1>📝 Конструктор заявлений</h1>
   <p class="subtitle">Тахтамукайский районный суд Республики Адыгея</p>
 
-  <div class="card">
-    <label for="type">Вид заявления</label>
-    <select id="type" onchange="toggleFields()">
-      <option value="ozn">Об ознакомлении с материалами дела</option>
-      <option value="il">О выдаче электронного исполнительного листа</option>
-    </select>
+  <label for="vid">Вид заявления</label>
+  <select id="vid" onchange="toggleFields()">
+    <option value="oznakomlenie">Об ознакомлении с материалами дела</option>
+    <option value="ispollist">О выдаче электронного исполнительного листа</option>
+  </select>
 
-    <label for="fio">Фамилия, имя, отчество полностью</label>
-    <input type="text" id="fio" placeholder="Иванов Иван Иванович">
+  <label for="fio">Фамилия, имя, отчество</label>
+  <input type="text" id="fio" placeholder="Иванов Иван Иванович">
 
-    <label for="case">Номер дела</label>
-    <input type="text" id="case" placeholder="2-1234/2026">
+  <label for="delo">Номер дела</label>
+  <input type="text" id="delo" placeholder="2-1234/2026">
 
-    <div id="block-ozn">
-      <label for="dvisit">Желаемая дата визита</label>
-      <input type="text" id="dvisit" placeholder="14.12.2026">
-      <label for="tvisit">Желаемое время</label>
-      <input type="text" id="tvisit" placeholder="10:00">
-      <label for="addr">Почтовый адрес (для направления копий)</label>
-      <input type="text" id="addr" placeholder="385000, Республика Адыгея, г. Яблоновский, ул. Ленина, д. 1, кв. 1">
+  <div id="block_oznakomlenie">
+    <div class="row">
+      <div>
+        <label for="data">Желаемая дата визита</label>
+        <input type="date" id="data">
+      </div>
+      <div>
+        <label for="vremya">Желаемое время</label>
+        <input type="time" id="vremya">
+      </div>
     </div>
-
-    <label for="tel">Контактный телефон</label>
-    <input type="text" id="tel" placeholder="+7 (900) 000-00-00">
-
-    <p style="margin-top:16px;">
-      <button class="btn" onclick="generate()">📝 Сформировать</button>
-      <button class="btn" onclick="copyText()">📋 Копировать текст</button>
-      <button class="btn" onclick="downloadDoc()">📄 Скачать документ</button>
-    </p>
-
-    <div id="result" style="display:none;">
-      <p style="font-weight:600; margin:0 0 8px 0;">Готовый текст заявления:</p>
-      <pre id="out"></pre>
-      <p class="hint">Данные нигде не сохраняются — текст формируется только на вашем устройстве. Готовый текст можно скопировать и вставить в интернет-приёмную суда (ej.sudrf.ru) или скачать документом Word.</p>
-    </div>
+    <label for="adres">Адрес для почтового отправления</label>
+    <input type="text" id="adres" placeholder="385000, РА, г. ..., ул. ..., д. ..., кв. ...">
   </div>
+
+  <label for="tel">Контактный телефон</label>
+  <input type="text" id="tel" placeholder="+7 (___) ___-__-__">
+
+  <div class="buttons">
+    <button onclick="sformirovat()">📝 Сформировать</button>
+    <button onclick="kopirovat()">📋 Копировать текст</button>
+    <button onclick="skachat()">📄 Скачать документ</button>
+  </div>
+
+  <div class="result" id="result"></div>
+  <p class="note">Данные нигде не сохраняются и не передаются — текст формируется только на вашем устройстве.</p>
 </div>
 
 <script>
-var COURT = "Тахтамукайский районный суд Республики Адыгея";
-
 function toggleFields() {
-  var isIl = document.getElementById("type").value === "il";
-  document.getElementById("block-ozn").className = isIl ? "fields-hidden" : "";
+  var vid = document.getElementById('vid').value;
+  document.getElementById('block_oznakomlenie').className = (vid === 'oznakomlenie') ? '' : 'hidden';
 }
 
-function buildText() {
-  var t = document.getElementById("type").value;
-  var fio = document.getElementById("fio").value.trim() || "________________";
-  var caseNo = document.getElementById("case").value.trim() || "________";
-  var tel = document.getElementById("tel").value.trim() || "________";
-  var L = "В " + COURT + "\n\n";
-  if (t === "ozn") {
-    var d = document.getElementById("dvisit").value.trim() || "«___» ________ 20__ г.";
-    var tm = document.getElementById("tvisit").value.trim() || "__:__";
-    var addr = document.getElementById("addr").value.trim() || "________________";
-    L += "Заявитель: " + fio + "\nАдрес: " + addr + "\nТелефон: " + tel + "\n\n";
-    L += "ЗАЯВЛЕНИЕ\nоб ознакомлении с материалами дела\n\n";
-    L += "В производстве " + COURT + " находится гражданское дело № " + caseNo + ".\n\n";
-    L += "На основании ч. 1 ст. 35 ГПК РФ (ч. 4 ст. 45 КАС РФ, ст. 25.1–25.5 КоАП РФ) прошу ознакомить меня с материалами указанного дела " + d + " в " + tm + ".\n\n";
-    L += "В случае отсутствия у меня возможности явиться в указанное время прошу направить заверенные копии материалов дела в мой адрес почтовым отправлением.\n\n";
+function getValues() {
+  return {
+    vid: document.getElementById('vid').value,
+    fio: document.getElementById('fio').value.trim(),
+    delo: document.getElementById('delo').value.trim(),
+    data: document.getElementById('data').value,
+    vremya: document.getElementById('vremya').value,
+    adres: document.getElementById('adres').value.trim(),
+    tel: document.getElementById('tel').value.trim()
+  };
+}
+
+function validate(v) {
+  if (!v.fio) { alert('Укажите фамилию, имя и отчество.'); return false; }
+  if (!v.delo) { alert('Укажите номер дела.'); return false; }
+  return true;
+}
+
+function buildText(v) {
+  var t = '';
+  t += 'Председателю Тахтамукайского районного\nсуда Республики Адыгея\n\n';
+  t += 'от: ' + v.fio + '\n';
+  if (v.tel) t += 'тел.: ' + v.tel + '\n';
+  if (v.vid === 'oznakomlenie' && v.adres) t += 'адрес: ' + v.adres + '\n';
+  t += '\n';
+  if (v.vid === 'oznakomlenie') {
+    t += 'ЗАЯВЛЕНИЕ\nоб ознакомлении с материалами дела\n\n';
+    t += 'В производстве Тахтамукайского районного суда Республики Адыгея находится дело № ' + v.delo + '.\n\n';
+    t += 'На основании ч. 1 ст. 35 ГПК РФ (ч. 4 ст. 45 КАС РФ, ст. 25.1-25.5 КоАП РФ) прошу ознакомить меня с материалами указанного дела.\n\n';
+    if (v.data || v.vremya) {
+      t += 'Желаемая дата и время визита: ';
+      var dt = [];
+      if (v.data) dt.push(v.data);
+      if (v.vremya) dt.push(v.vremya);
+      t += dt.join(' в ') + '.\n\n';
+    }
+    t += '«___» __________ 20___ г.              подпись ____________ / ' + v.fio + ' /\n';
   } else {
-    L += "Заявитель: " + fio + "\nТелефон: " + tel + "\n\n";
-    L += "ЗАЯВЛЕНИЕ\nо выдаче электронного исполнительного листа\n\n";
-    L += "В производстве " + COURT + " находится дело № " + caseNo + ".\n\n";
-    L += "По данному делу состоялось решение, по результатам которого прошу изготовить и направить в электронном виде исполнительный лист для исполнения в соответствующее подразделение службы судебных приставов.\n\n";
+    t += 'ЗАЯВЛЕНИЕ\nо выдаче электронного исполнительного листа\n\n';
+    t += 'В производстве Тахтамукайского районного суда Республики Адыгея находится дело № ' + v.delo + '.\n\n';
+    t += 'По данному делу состоялось решение, по результатам которого прошу изготовить и направить в электронном виде исполнительный лист для исполнения в соответствующее подразделение службы судебных приставов.\n\n';
+    t += '«___» __________ 20___ г.              подпись ____________ / ' + v.fio + ' /\n';
   }
-  L += "«___» __________ 20__ г.          ______________ / " + fio.split(" ")[0] + " /\n";
-  return L;
+  return t;
 }
 
-function generate() {
-  document.getElementById("out").textContent = buildText();
-  document.getElementById("result").style.display = "block";
+var lastText = '';
+
+function sformirovat() {
+  var v = getValues();
+  if (!validate(v)) return;
+  lastText = buildText(v);
+  var r = document.getElementById('result');
+  r.textContent = lastText;
+  r.style.display = 'block';
 }
 
-function copyText() {
-  var text = buildText();
+function kopirovat() {
+  var v = getValues();
+  if (!validate(v)) return;
+  if (!lastText) lastText = buildText(v);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText(lastText).then(function () {
+      alert('Текст скопирован в буфер обмена.');
+    }, function () {
+      fallbackCopy();
+    });
   } else {
-    var ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta);
-    ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    fallbackCopy();
   }
-  document.getElementById("result").style.display = "block";
-  document.getElementById("out").textContent = text;
 }
 
-function downloadDoc() {
-  var text = document.getElementById("out").textContent || buildText();
-  var html = "<html><head><meta charset='utf-8'></head><body style='font-family:Times New Roman;font-size:14pt'><pre>" +
-             text.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</pre></body></html>";
-  var blob = new Blob(["\ufeff", html], { type: "application/msword" });
-  var a = document.createElement("a");
+function fallbackCopy() {
+  var ta = document.createElement('textarea');
+  ta.value = lastText;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); alert('Текст скопирован в буфер обмена.'); }
+  catch (e) { alert('Не удалось скопировать автоматически. Выделите текст в поле результата и скопируйте вручную.'); }
+  document.body.removeChild(ta);
+}
+
+function skachat() {
+  var v = getValues();
+  if (!validate(v)) return;
+  if (!lastText) lastText = buildText(v);
+  var doc = '<html><head><meta charset="utf-8"><title>Заявление</title></head><body style="font-family: Times New Roman, serif;">';
+  var lines = lastText.split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    doc += '<p style="margin: 0 0 2px 0; line-height: 1.4;">' + (lines[i] ? lines[i] : '&nbsp;') + '</p>';
+  }
+  doc += '</body></html>';
+  var blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+  var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = "zayavlenie.doc";
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  a.download = 'zayavlenie.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
 }
 
 toggleFields();
